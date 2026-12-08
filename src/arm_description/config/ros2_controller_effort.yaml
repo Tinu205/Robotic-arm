@@ -31,9 +31,9 @@ joint_trajectory_controller:
 
     gains:
       
-      base_yaw_joint: {p: 50.0, i: 0.0, d: 5.0}
+      base_yaw_joint: {p: 50.0, i: 0.0, d: 8.0}
      
-      shoulder_joint: {p: 500.0, i: 100.0, d: 8.0}
+      shoulder_joint: {p: 500.0, i: 100.0, d: 60.0}
      
       elbow_joint: {p: 100.0, i: 0.0, d: 5.0}
 
