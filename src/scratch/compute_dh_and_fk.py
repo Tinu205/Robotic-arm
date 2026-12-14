@@ -16,14 +16,15 @@ def matrix_multiplication(q1,q2,q3):
     forearm  = (q3,            0,      0.9,     0)
     tool     = (0,             0,      0.4,     0)
     final_matrix = create_transformation_matrix(yaw) @ create_transformation_matrix (shoulder) @ create_transformation_matrix (forearm) @ create_transformation_matrix (tool)
-    position = final_matrix[:3,3]
-    print(f"Position:{position}")
-    final_matrix = final_matrix[0:3, 0:3] @ np.array([
-        [0,0,1],
-        [1,0,0],
-        [0,1,0]
+    final_matrix = final_matrix @ np.array([
+        [0,0,1,0],
+        [1,0,0,0],
+        [0,1,0,0],
+        [0,0,0,1]
     ])
+    return final_matrix
+
+if __name__ == "__main__":
+    final_matrix = matrix_multiplication(np.deg2rad(30),np.deg2rad(0),np.deg2rad(0))
     print(final_matrix)
-    
-matrix_multiplication(np.deg2rad(30),np.deg2rad(0),np.deg2rad(0))
     
