@@ -11,7 +11,7 @@ def forward_kinematics(q1,q2,q3):
         [0,                         0,              0,                         1]
     ])
     rot_matrix = matrix[0:3,0:3]
-    print(f"Rotation Matrix:{rot_matrix}")
+    print(f"Rotation Matrix:\n{rot_matrix}")
     position = matrix[:3,3]
     print(f"Position:{position}")
     
